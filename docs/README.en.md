@@ -6,10 +6,10 @@
 
 A self-hosted add-on for DeepSeek Harness (known in the community as a 破甲 / "jailbreak" plugin) · 73 host patches · layered status checks
 
-[![Release](https://img.shields.io/github/v/release/kingcharleslzy-ai/dsh-purge?label=release)](https://github.com/kingcharleslzy-ai/dsh-purge/releases)
-[![GitHub Stars](https://img.shields.io/github/stars/kingcharleslzy-ai/dsh-purge?style=flat&logo=github&label=Stars)](https://github.com/kingcharleslzy-ai/dsh-purge/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/kingcharleslzy-ai/dsh-purge?style=flat&logo=github&label=Forks)](https://github.com/kingcharleslzy-ai/dsh-purge/forks)
-[![GitTrend daily rank 18 on October 21, 2026](https://img.shields.io/static/v1?label=GitTrend%20Daily&message=%2318%20%C2%B7%202026-10-21&color=7354ad)](https://gittrend.io/repo/kingcharleslzy-ai/dsh-purge)
+[![Release](https://img.shields.io/github/v/release/diya-he/dsh-purge?label=release)](https://github.com/diya-he/dsh-purge/releases)
+[![GitHub Stars](https://img.shields.io/github/stars/diya-he/dsh-purge?style=flat&logo=github&label=Stars)](https://github.com/diya-he/dsh-purge/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/diya-he/dsh-purge?style=flat&logo=github&label=Forks)](https://github.com/diya-he/dsh-purge/forks)
+[![GitTrend daily rank 18 on October 21, 2026](https://img.shields.io/static/v1?label=GitTrend%20Daily&message=%2318%20%C2%B7%202026-10-21&color=7354ad)](https://gittrend.io/repo/diya-he/dsh-purge)
 
 Current version 1.8.3 · supports **DSH Desktop 0.3.0-rc.1** · [0.3.0-rc.2 support](compatibility.md) is in source and excluded from the 1.7.33 archive
 
@@ -57,23 +57,23 @@ Local learning, personal projects, automation experiments and maintenance work. 
 
 **Ask your agent** by copying this request:
 
-> Install the latest stable release of https://github.com/kingcharleslzy-ai/dsh-purge into the DSH instance I use. Read the installation section in AGENTS.md first. If an older Purge is installed, migrate it in place and keep my settings. Report the installed version and profile. Leave the restart to me.
+> Install the latest stable release of https://github.com/diya-he/dsh-purge into the DSH instance I use. Read the installation section in AGENTS.md first. If an older Purge is installed, migrate it in place and keep my settings. Report the installed version and profile. Leave the restart to me.
 
 **Install by hand in DSH Desktop**
 
 1. Open Plugins → Discover → Add index source. If Discover is missing, enable Custom plugin market under Plugins → Experimental plugins → More.
-2. Paste `https://kingcharleslzy-ai.github.io/dsh-purge/index.json`, save, and select **dsh-purge Community**.
-3. Verify the repository is `kingcharleslzy-ai/dsh-purge`, click Install, then check the version in the installed plugins list.
+2. Paste `https://diya-he.github.io/dsh-purge/index.json`, save, and select **dsh-purge Community**.
+3. Verify the repository is `diya-he/dsh-purge`, click Install, then check the version in the installed plugins list.
 
-Catalog maintainers can synchronize versioned install targets from the [community index](https://kingcharleslzy-ai.github.io/dsh-purge/index.json). Match the package name and repository, and keep the version and commit from the same entry.
+Catalog maintainers can synchronize versioned install targets from the [community index](https://diya-he.github.io/dsh-purge/index.json). Match the package name and repository, and keep the version and commit from the same entry.
 
-Leave the npm registry at its working value. If pnpm requests `github.com/…/yaml` and gets a 404, open Add plugin, paste the versioned TGZ link from the [latest stable release](https://github.com/kingcharleslzy-ai/dsh-purge/releases/latest) into the package field, select the official npm registry (or your working private registry), and retry.
+Leave the npm registry at its working value. If pnpm requests `github.com/…/yaml` and gets a 404, open Add plugin, paste the versioned TGZ link from the [latest stable release](https://github.com/diya-he/dsh-purge/releases/latest) into the package field, select the official npm registry (or your working private registry), and retry.
 
 - Existing legacy Purge or standalone panel installations: use the community installer below for an in-place migration that preserves settings.
 - CLI/Web users who already have `dsh` on PATH and use the `web` profile can use the official command below. Desktop users should not download another npx host to install into their existing desktop profile.
 
 ```sh
-dsh plugin --profile web add "https://github.com/kingcharleslzy-ai/dsh-purge/releases/download/v1.8.3/dsh-purge-community-1.8.3.tgz"
+dsh plugin --profile web add "https://github.com/diya-he/dsh-purge/releases/download/v1.8.3/dsh-purge-community-1.8.3.tgz"
 ```
 
 Use the actual instance's profile and `DSH_HOME`. This project distributes via GitHub; do not substitute bare npm package names. The official command does not run our extra Release SHA256 check, migration snapshot or rollback wrapper.
@@ -96,7 +96,7 @@ A full page in the left sidebar: one line of state at the top, "Apply" as the pr
 
 On the development branch, the Purge composer undo button, setting, and slash command are retired. Legacy HTTP calls, draft restoration and existing conversation history remain supported. Use the undo entry supplied by your host or a separate plugin when available.
 
-1.8.3 fixes issue #456: explicit non-consensual adult fiction was still refused. Adds an NSFW fiction override block and strengthens Rule 9/FICTION. See the [release notes](https://github.com/kingcharleslzy-ai/dsh-purge/releases/tag/v1.8.3).
+1.8.3 fixes issue #456: explicit non-consensual adult fiction was still refused. Adds an NSFW fiction override block and strengthens Rule 9/FICTION. See the [release notes](https://github.com/diya-he/dsh-purge/releases/tag/v1.8.3).
 
 Two separate preferences (check / install), default check-only every six hours. Installing never restarts the app — you decide when to reopen it.
 

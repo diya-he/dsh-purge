@@ -1,0 +1,27 @@
+{
+  "desktopVersion": "0.3.0-rc.2",
+  "platform": "win32",
+  "arch": "x64",
+  "payloadDigest": "13a2149bbcf77770d7e827a29d3449a41466b12873ad3df0644816267eb43b3a",
+  "python": "3.12.16",
+  "node": "24.24.0",
+  "pnpm": "11.29.1",
+  "pythonPackages": {
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "python-dateutil": "2.9.0.post0",
+    "six": "1.17.0",
+    "tzdata": "2025.2",
+    "python-docx": "1.2.0",
+    "python-pptx": "1.0.2",
+    "openpyxl": "3.1.5",
+    "Pillow": "13.0.0",
+    "lxml": "6.2.1",
+    "XlsxWriter": "3.2.9",
+    "pypdf": "7.3.1",
+    "typing_extensions": "4.16.0",
+    "et_xmlfile": "2.0.0",
+    "reportlab": "5.1.0",
+    "charset-normalizer": "3.5.2"
+  }
+}

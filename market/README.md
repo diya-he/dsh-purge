@@ -1,6 +1,6 @@
 # DSH 自定义市场索引
 
-在 DSH「添加索引源」中填写这个市场目录地址：**https://kingcharleslzy-ai.github.io/dsh-purge/index.json**
+在 DSH「添加索引源」中填写这个市场目录地址：**https://diya-he.github.io/dsh-purge/index.json**
 
 DSH「插件 → 实验性插件 → 更多 → 自定义插件市场」开启后，在「发现 → 添加索引源」粘贴该地址。「安装源」是下载 npm 依赖用的另一个字段，通常沿用已有设置。没有这个功能的旧宿主仍可通过 GitHub Release 安装。
 
