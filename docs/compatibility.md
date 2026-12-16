@@ -9,7 +9,7 @@
 
 | 项 | 值 |
 | --- | --- |
-| 插件版本 | `dsh-purge-community` 1.8.4 |
+| 插件版本 | `dsh-purge-community` 1.8.5 |
 | 声明范围 | `dsh.compatibility.dsh = ">=0.2.1-rc.1 <0.3.0"` |
 | profile | `desktop`、`web` |
 | 逐发行状态字段 | `dsh.compatibility.dshReleases` |
@@ -42,6 +42,7 @@
 - 内核同为 DSH 0.3.0-rc.2，但 TokenWorks 重打包了桌面运行时：`resources/runtime/primary-runtime/runtime.json` 的 SHA-256 是 `1f4474cd87a0459135baa5ddb638d5cad6c61b099f63d94d18269ebbe83cde88`（官方 rc.2 是 `585d15ea…`）。`lib/windows-runtime-releases.mjs` 的 `windowsRuntimeVariants` 单独登记这份 runtime 清单和整树摘要；`inspectRuntime` 只接受该摘要，也不把它当作官方 installer 的修复来源。
 - TokenWorks 的 `dsh-host-authentication-token` 自带“最多保留 16 条其他 authority 的登录 Cookie，其余在登录时过期”的原生清理；校验 `dsh-client-connection` 与该校版本模块的摘要后，#91 显示不适用，不向该模块写入端口隔离补丁。
 - 在真实 TokenWorks 0.3.0-rc.2 安装副本上做过隔离验证：解包后宿主层 17/17、适用补丁 61/61 写入；未在正式安装上自动应用或重启。
+- 该校版本的 ASAR 头仍记录官方 unpacked 的 size/integrity，但 `app.asar.unpacked` 里的 `frame-forwarding.node`、`shared-texture-hop.node`、`shared-texture-ingress.node` 是学校版二进制（Authenticode 签名者中国科学技术大学，签名有效）。按 ASAR 头 SHA-256 登记这三个实际文件的完整摘要后，`verifyStagedAsar` 通过；其他摘要变化仍被拒绝。
 
 **读取规则**：DSH Store 与市场索引只读根 manifest 的 `dsh.compatibility`，不把 README 的范围、相邻版本或"别人说能用"写成精确 `compatible`。市场索引逐发行读取 `manifest.dsh.compatibility.dsh`，历史未声明版本保留原有限定；刷新索引即可读新范围，不需要卸载插件、改用户兼容豁免或重启应用。
 

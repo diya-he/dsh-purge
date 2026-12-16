@@ -10,6 +10,7 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { inspectRuntime } from "../lib/windows-runtime-check.mjs";
 import { windowsRuntimeVariants } from "../lib/windows-runtime-releases.mjs";
+import { signedSidecars } from "../lib/signed-sidecars.mjs";
 import { patchStatusDetail, ALL_PATCHES } from "../lib/core.js";
 
 const FIXTURES = path.join(path.dirname(fileURLToPath(import.meta.url)), "fixtures", "tokenworks-0.3.0-rc.2");
@@ -74,4 +75,14 @@ test("TokenWorks native cookie cleanup makes port-isolating patch 91 not applica
   const out = await patchStatusDetail(aiBase, ALL_PATCHES.filter(p => p.id === 91), { dshHome: root, surface: "desktop" });
   assert.equal(out.status[91], "na");
   assert.match(JSON.stringify(out.files[91]), /原生清理过量登录 Cookie/);
+});
+
+test("TokenWorks ASAR header binds the three TokenWorks-signed native sidecars", () => {
+  const table = signedSidecars.get("819b9d4918e7490a2a3198c97c7b8578f988de67507f330551092a7e9aa570db");
+  assert.ok(table, "TokenWorks ASAR header digest must be registered");
+  assert.deepEqual(Object.fromEntries(table), {
+    "lib/native/win32-x64/frame-forwarding.node": "5e5ec256b184a55769367f26282f94695da1d43caa194bf36c1d04f19366e0d3",
+    "lib/native/win32-x64/shared-texture-hop.node": "98c0055d3d81dc145045284e2c38c695ff4b99e967f152d1613a60251a4398f7",
+    "lib/native/win32-x64/shared-texture-ingress.node": "871187a8fa9eb18de8779e857fbe74164bab857e80388cd4ad3a23cf97031a92",
+  });
 });
