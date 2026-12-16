@@ -1,3 +1,8 @@
+# 1.8.6
+
+- **Windows Defender 安装修复**：1.8.5 TGZ 里的可选 `scripts/redteam-setup.sh` 被 Defender 拦截，pnpm 解包报 `ERR_PNPM_ENOENT`。本版从 npm 包排除该脚本（运行时本就按缺省处理），源码仓库保留。
+- 包含 1.8.5 的 TokenWorks 0.3.0-rc.2 ASAR 校验修复。
+- 详见 [1.8.6 发行说明](docs/releases/1.8.6.md)。
 # 1.8.5
 
 - **TokenWorks 解包校验修复**：该校版本 ASAR 头与 `app.asar.unpacked` 的三个 TokenWorks 签名原生模块大小/摘要不一致，之前校验中止在 `frame-forwarding.node`，所以「应用」永远停在 2/28。现在按 ASAR 头摘要+路径+完整文件 SHA-256 登记实际文件（签名者中国科学技术大学），校验通过；其他摘要仍拒绝。
