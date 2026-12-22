@@ -9,7 +9,7 @@
 
 | 项 | 值 |
 | --- | --- |
-| 插件版本 | `dsh-purge-community` 1.8.6 |
+| 插件版本 | `dsh-purge-community` 1.8.7 |
 | 声明范围 | `dsh.compatibility.dsh = ">=0.2.1-rc.1 <0.3.0"` |
 | profile | `desktop`、`web` |
 | 逐发行状态字段 | `dsh.compatibility.dshReleases` |
@@ -43,6 +43,7 @@
 - TokenWorks 的 `dsh-host-authentication-token` 自带“最多保留 16 条其他 authority 的登录 Cookie，其余在登录时过期”的原生清理；校验 `dsh-client-connection` 与该校版本模块的摘要后，#91 显示不适用，不向该模块写入端口隔离补丁。
 - 在真实 TokenWorks 0.3.0-rc.2 安装副本上做过隔离验证：解包后宿主层 17/17、适用补丁 61/61 写入；未在正式安装上自动应用或重启。
 - 该校版本的 ASAR 头仍记录官方 unpacked 的 size/integrity，但 `app.asar.unpacked` 里的 `frame-forwarding.node`、`shared-texture-hop.node`、`shared-texture-ingress.node` 是学校版二进制（Authenticode 签名者中国科学技术大学，签名有效）。按 ASAR 头 SHA-256 登记这三个实际文件的完整摘要后，`verifyStagedAsar` 通过；其他摘要变化仍被拒绝。
+- 更新交接：学校版 0.3.3 安装包 `TokenWorks-0.3.3-win-x64.exe` 的 Authenticode 状态为 Valid，发布者为“中国科学技术大学”。1.8.7 起 `official-installer.mjs` 按目标 exe 选择唯一期望发布者，并传给 `official-installer.ps1`：仅 TokenWorks 目标接受“中国科学技术大学”，普通 DSH 目标仍只接受 `Hangzhou DeepSeek Artificial Intelligence Co., Ltd.`。这只解除更新器签名误拒，不代表 0.3.3 的宿主补丁兼容性已经验证。
 
 **读取规则**：DSH Store 与市场索引只读根 manifest 的 `dsh.compatibility`，不把 README 的范围、相邻版本或"别人说能用"写成精确 `compatible`。市场索引逐发行读取 `manifest.dsh.compatibility.dsh`，历史未声明版本保留原有限定；刷新索引即可读新范围，不需要卸载插件、改用户兼容豁免或重启应用。
 

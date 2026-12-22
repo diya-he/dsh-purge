@@ -53,9 +53,15 @@ try {
     $hash = [Security.Cryptography.SHA512]::Create()
     try { $actual = [Convert]::ToBase64String($hash.ComputeHash($stream)) } finally { $hash.Dispose() }
     if ($actual -cne $env:DSH_UPDATE_HASH) { throw 'SHA512 mismatch' }
+    $expectedSigner = $env:DSH_UPDATE_SIGNER
+    if ([string]::IsNullOrWhiteSpace($expectedSigner)) { throw 'Missing expected installer signer' }
     $signature = Get-AuthenticodeSignature -LiteralPath $installer
-    if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.GetNameInfo('SimpleName', $false) -ne 'Hangzhou DeepSeek Artificial Intelligence Co., Ltd.') {
+    if ($signature.Status -ne 'Valid' -or $null -eq $signature.SignerCertificate) {
         throw "Invalid official installer signature: $($signature.Status)"
+    }
+    $signer = $signature.SignerCertificate.GetNameInfo('SimpleName', $false)
+    if ($signer -cne $expectedSigner) {
+        throw "Invalid official installer signature: $($signature.Status) (signer=$signer, expected=$expectedSigner)"
     }
     Write-State 'waiting-for-exit' $null
     if (-not $parent.WaitForExit(600000)) { throw 'Desktop did not exit within ten minutes; installer was not launched' }

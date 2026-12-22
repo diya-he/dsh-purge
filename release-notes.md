@@ -1,3 +1,7 @@
+# 1.8.7
+
+- **修复 TokenWorks 0.3.3 更新被证书检查误拒**：安装包是 Valid，但发布者“中国科学技术大学”不等于 DeepSeek。更新交接现在按目标宿主选择唯一期望发布者；普通 DSH 仍只接受 DeepSeek 官方签名。
+- 详见 [1.8.7 发行说明](docs/releases/1.8.7.md)。
 # 1.8.6
 
 - **Windows Defender 安装修复**：1.8.5 TGZ 里的可选 `scripts/redteam-setup.sh` 被 Defender 拦截，pnpm 解包报 `ERR_PNPM_ENOENT`。本版从 npm 包和 fork 源码树移除该脚本（运行时本就按缺省处理）。

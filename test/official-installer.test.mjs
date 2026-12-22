@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import { pathToFileURL } from "node:url";
 import { test } from "node:test";
-import { handoffOfficialInstaller } from "../lib/official-installer.mjs";
+import { handoffOfficialInstaller, expectedInstallerSigner, DEEPSEEK_INSTALLER_SIGNER, TOKENWORKS_INSTALLER_SIGNER } from "../lib/official-installer.mjs";
 import { NEW_TOOL_PATCHES } from "../lib/patches/new-tools.mjs";
 import { applyReplacementsToText } from "../lib/core/verify.mjs";
 const patch = NEW_TOOL_PATCHES.find(item => item.id === 45);
@@ -148,4 +148,18 @@ test("#418 a fresh handoff must not reuse the previous release's cached runtime 
   const owner = {candidate:"v2",updater:{installerPath:file,downloadedUpdateHelper:download,quitAndInstall(){quits++;}}};
   await assert.rejects(handoff(owner,path.join(root,"DeepSeek Harness.exe"),root), /已阻止升级/);
   assert.equal(quits,0);
+});
+
+test("TokenWorks target uses the school installer signer; official targets keep DeepSeek", () => {
+  assert.equal(expectedInstallerSigner("C:\\Users\\hodia\\AppData\\Local\\Programs\\tokenworks-desktop\\词元工坊.exe"), TOKENWORKS_INSTALLER_SIGNER);
+  assert.equal(expectedInstallerSigner("C:\\Users\\x\\tokenworks-desktop\\renamed.exe"), TOKENWORKS_INSTALLER_SIGNER);
+  assert.equal(expectedInstallerSigner("C:\\Program Files\\DeepSeek Harness\\DeepSeek Harness.exe"), DEEPSEEK_INSTALLER_SIGNER);
+  assert.equal(expectedInstallerSigner(""), DEEPSEEK_INSTALLER_SIGNER);
+});
+
+test("installer handoff script compares against the updater-selected signer instead of hard-coding DeepSeek", () => {
+  const script = fs.readFileSync(new URL("../lib/official-installer.ps1", import.meta.url), "utf8");
+  assert.match(script, /\$env:DSH_UPDATE_SIGNER/);
+  assert.match(script, /\$signer -cne \$expectedSigner/);
+  assert.doesNotMatch(script, /Hangzhou DeepSeek Artificial Intelligence Co\.?,? Ltd\./);
 });
